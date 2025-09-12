@@ -76,7 +76,14 @@ bool getNixieTime(struct tm* timeToGet)
     // Serial.print("Nixie query response: ");
     sscanf(response.c_str(), "%u %u %u", &(timeToGet->tm_hour), &(timeToGet->tm_min), &(timeToGet->tm_sec));
     // Serial.printf("%02d %02d %02d\r\n", timeToGet->tm_hour, timeToGet->tm_min, timeToGet->tm_sec);
-    return true;
+    if ((timeToGet->tm_hour > 23) || (timeToGet->tm_min > 59) || (timeToGet->tm_sec > 59))
+    {
+      return false;
+    }
+    else
+    {
+      return true;
+    }
   }
 }
 
